@@ -1,8 +1,7 @@
 FROM ghcr.io/astral-sh/uv:bookworm-slim
 
 ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy \
-    DJANGO_SETTINGS_MODULE=whoownsmass.settings
+    UV_LINK_MODE=copy
 
 WORKDIR /app
 
