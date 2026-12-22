@@ -132,6 +132,9 @@ class BlockGroup(models.Model):
         null=False, 
         srid=4326
         )
+        
+    def __str__(self):
+        return f"GEOID: {self.id}"
     
     class Meta:
         managed = True
