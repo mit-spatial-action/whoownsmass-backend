@@ -344,7 +344,6 @@ class Company(models.Model):
     Companies from OpenCorporates matched to at least one row in the assessors 
     table, or present in the networks of those companies.
     """
-    # id = models.CharField(primary_key=True, max_length=100)
     id = models.IntegerField(primary_key=True)
     name = models.CharField(
         blank=True, 
@@ -369,11 +368,12 @@ class Company(models.Model):
     )
 
     def __str__(self):
-        return str({self.id: self.name})
+        return f"{self.id}: {self.name}"
 
     class Meta:
         db_table = "company"
         managed = True
+        verbose_name_plural = "companies"
 
 class Owner(models.Model):
     """
