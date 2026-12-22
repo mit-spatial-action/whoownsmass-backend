@@ -55,9 +55,13 @@ class MetaCorp(models.Model):
         null=True,
         help_text="How many unique companies appear within a given metacorp."
         )
+
+    def __str__(self):
+        return f"{self.id}: {self.name}"
     
     class Meta:
         db_table = "metacorps_network"
+        verbose_name_plural = "metacorps"
 
 class Municipality(models.Model):
     """
