@@ -123,8 +123,12 @@ class ZipCode(models.Model):
         srid=4326
         )
 
+    def __str__(self):
+        return f"{self.zip}"
+
     class Meta:
         managed = True
+        verbose_name_plural = "ZCTAs"
         db_table = "zip"
 
 class BlockGroup(models.Model):
@@ -147,6 +151,7 @@ class BlockGroup(models.Model):
     
     class Meta:
         managed = True
+        verbose_name_plural = "census block groups"
         db_table = "block_group"
 
 
@@ -165,8 +170,12 @@ class Tract(models.Model):
         srid=4326
         )
 
+    def __str__(self):
+        return f"GEOID: {self.id}"
+
     class Meta:
         managed = True
+        verbose_name_plural = "census tracts"
         db_table = "tract"
 
 
