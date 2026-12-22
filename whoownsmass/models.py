@@ -509,6 +509,10 @@ class Officer(models.Model):
         null=True, 
         on_delete=models.DO_NOTHING
         )
+
+    def __str__(self):
+        return f"{self.id}: {self.name} ({self.company})"
+
     class Meta:
         managed = True
         db_table = "officer"
