@@ -25,7 +25,7 @@ if platform.system() == 'Darwin':  # macOS
 
 BASE_DIR = Path(__file__).resolve().parent
 
-SECRET_KEY = env("DJANGO_SECRET_KEY")
+SECRET_KEY = env("SECRET_KEY")
 
 DEBUG = env.bool("DEBUG")
 
