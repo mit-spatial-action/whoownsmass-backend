@@ -283,7 +283,7 @@ class Address(models.Model):
         )
 
     def __str__(self):
-        return f"{self.id}: {self.addr}, {self.muni}, {self.state} {self.postal}"
+        return f"{self.addr}, {self.muni}, {self.state} {self.postal}"
 
     class Meta:
         db_table = "address"
@@ -352,6 +352,9 @@ class Site(models.Model):
         null=True, 
         on_delete=models.DO_NOTHING
     )
+
+    def __str__(self):
+        return f"{self.id}: {self.address}"
     
     class Meta:
         managed = True 
