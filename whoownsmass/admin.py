@@ -32,6 +32,10 @@ class OfficerToRoleAdmin(admin.ModelAdmin):
 class OfficerAdmin(admin.ModelAdmin):
     raw_id_fields = ["roles", "company", "address", "metacorp"]
 
+@admin.register(Owner)
+class OwnerAdmin(admin.ModelAdmin):
+    raw_id_fields = ["address", "metacorp", "company", "site"]
+
 admin.site.register(MetaCorp)
 admin.site.register(Municipality)
 admin.site.register(ZipCode)
@@ -39,6 +43,5 @@ admin.site.register(BlockGroup)
 admin.site.register(Tract)
 admin.site.register(ParcelPoint)
 admin.site.register(Site)
-admin.site.register(Owner)
 admin.site.register(SiteToOwner)
 admin.site.register(Role)

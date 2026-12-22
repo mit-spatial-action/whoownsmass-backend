@@ -433,6 +433,9 @@ class Owner(models.Model):
         related_name='owners'
         )
 
+    def __str__(self):
+        return f"{self.id}: {self.name} ({self.address})"
+
     class Meta:
         managed = True
         db_table = "owner"
