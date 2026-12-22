@@ -14,4 +14,5 @@ dependencies = [
     "psycopg>=3.3.4",
     "uvicorn==0.54.0",
     "uvloop==0.23.0",
+    "whitenoise>=6.12.0",
 ]
