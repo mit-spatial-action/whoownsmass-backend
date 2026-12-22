@@ -476,6 +476,9 @@ class SiteToOwner(models.Model):
         related_name="owner_from_site"
         )
 
+    def __str__(self):
+        return f"{self.site} <> {self.owner}"
+
     class Meta:
         managed = True
         db_table = "site_to_owner"
@@ -485,6 +488,10 @@ class Role(models.Model):
     Roles of officers in companies.
     """
     name = models.CharField(primary_key=True, max_length=500)
+
+    def __str__(self):
+        return f"{self.name}"
+    
     class Meta:
         managed = True
         db_table = "role"
