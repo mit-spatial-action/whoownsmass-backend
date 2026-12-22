@@ -16,13 +16,16 @@ from .models import (
     OfficerToRole,
 )
 
+@admin.register(Address)
+class AddressAdmin(admin.ModelAdmin):
+    raw_id_fields = ["parcel"]
+
 admin.site.register(MetaCorp)
 admin.site.register(Municipality)
 admin.site.register(ZipCode)
 admin.site.register(BlockGroup)
 admin.site.register(Tract)
 admin.site.register(ParcelPoint)
-admin.site.register(Address)
 admin.site.register(Site)
 admin.site.register(Company)
 admin.site.register(Owner)

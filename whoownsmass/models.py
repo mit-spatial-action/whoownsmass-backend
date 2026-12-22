@@ -2,7 +2,6 @@ from django.contrib.gis.db import models
 
 class MetaCorp(models.Model):
     """
-    DONE
     'Owner' company. Likely arrived at manually. ID is network cluster
     """
     id = models.CharField(
@@ -62,7 +61,6 @@ class MetaCorp(models.Model):
 
 class Municipality(models.Model):
     """
-    DONE
     Massachusetts municipalities.
     """
     id = models.CharField(
@@ -103,7 +101,6 @@ class Municipality(models.Model):
 
 class ZipCode(models.Model):
     """
-    DONE
     Each row is a ZIP code boundary some of which intersects with Massachusetts. (ZIPS can cross state lines).
     """
     zip = models.CharField(
@@ -124,7 +121,6 @@ class ZipCode(models.Model):
 class BlockGroup(models.Model):
     """
     Each row is a Massachusetts block group from the most recent vintage available in tigris.
-    DONE
     """
     id = models.CharField(
         primary_key=True,
@@ -145,7 +141,6 @@ class BlockGroup(models.Model):
 class Tract(models.Model):
     """
     Each row is a Massachusetts Tract from the most recent vintage available in tigris.
-    DONE
     """
     id = models.CharField(
         primary_key=True,
@@ -165,7 +160,6 @@ class Tract(models.Model):
 
 class ParcelPoint(models.Model):
     """
-    DONE
     Each row is a POINT() representation of a parcel in the MassGIS parcels database.
     """
     id = models.CharField(primary_key=True, db_index=True, max_length=100)
@@ -206,7 +200,6 @@ class ParcelPoint(models.Model):
 
 class Address(models.Model):
     """
-    DONE
     Each row is a unique address (including parsed ranges) found in any of assessors, sites, owners, companies, or owners. 
     Constructed, in part, using the statewide and Boston address layers as a reference dataset.
     """
@@ -266,10 +259,14 @@ class Address(models.Model):
         ParcelPoint, 
         null=True, 
         on_delete=models.DO_NOTHING
-        ) 	
+        )
+
+    def __str__(self):
+        return f"{self.id}: {self.addr}, {self.muni}, {self.state} {self.postal}"
 
     class Meta:
         db_table = "address"
+        verbose_name_plural = "addresses"
         managed = True
 
 class Site(models.Model):
@@ -341,7 +338,6 @@ class Site(models.Model):
 
 class Company(models.Model):
     """
-    DONE
     Companies from OpenCorporates matched to at least one row in the assessors 
     table, or present in the networks of those companies.
     """
@@ -378,7 +374,6 @@ class Company(models.Model):
 
 class Owner(models.Model):
     """
-    DONE
     Each row represents either a unique owner name-address pair.
     """
     id = models.IntegerField(primary_key=True)
@@ -461,7 +456,6 @@ class SiteToOwner(models.Model):
 class Role(models.Model):
     """
     Roles of officers in companies.
-    DONE
     """
     name = models.CharField(primary_key=True, max_length=500)
     class Meta:
@@ -471,7 +465,6 @@ class Role(models.Model):
 class Officer(models.Model):
     """
     Each row represents a unique name-company relationship.
-    DONE
     """
     id = models.IntegerField(primary_key=True)
     name = models.CharField(
@@ -511,7 +504,6 @@ class Officer(models.Model):
 class OfficerToRole(models.Model):
     """
     Officer-to-role through table.
-    DONE
     """
     officer = models.ForeignKey(Officer, on_delete=models.CASCADE)
     role = models.ForeignKey(Role, on_delete=models.CASCADE)
