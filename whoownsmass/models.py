@@ -214,6 +214,9 @@ class ParcelPoint(models.Model):
         srid=4326
         )
 
+    def __str__(self):
+        return f"{self.id}: {self.muni}"
+
     class Meta:
         db_table = "parcels_point"
         managed = True    

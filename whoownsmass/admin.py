@@ -44,10 +44,13 @@ class SiteAdmin(admin.ModelAdmin):
 class SiteToOwnerAdmin(admin.ModelAdmin):
     raw_id_fields = ["site", "owner"]
 
+@admin.register(ParcelPoint)
+class ParcelPointAdmin(admin.ModelAdmin):
+    raw_id_fields = ["muni", "block_group", "tract"]
+
 admin.site.register(MetaCorp)
 admin.site.register(Municipality)
 admin.site.register(ZipCode)
 admin.site.register(BlockGroup)
 admin.site.register(Tract)
-admin.site.register(ParcelPoint)
 admin.site.register(Role)
