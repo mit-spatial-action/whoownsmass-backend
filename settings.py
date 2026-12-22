@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import environ
 import platform
+from urllib.parse import urlparse
 
 env = environ.Env()
 env.read_env()
@@ -91,17 +92,20 @@ WSGI_APPLICATION = "whoownsmass.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/4.1/ref/settings/#databases
 
+db_url = urlparse(env("DATABASE_URL"))
+
 DATABASES = {
     "default": {
         "ENGINE": "django.contrib.gis.db.backends.postgis",
-        "NAME": env("DB_NAME"),
-        "USER": env("DB_USER"),
-        "PASSWORD": env("DB_PW"),
-        "HOST": env("DB_HOST"),
-        "PORT": env("DB_PORT"),
-        "OPTIONS": {
-            "sslmode": env("DB_SSL")
-        },
+        "NAME": db_url.path[1:],
+        "USER": db_url.username,
+        "PASSWORD": db_url.password,
+        "HOST": db_url.hostname,
+        "PORT": db_url.port or "5432"
+        # ,
+        # "OPTIONS": {
+        #     "sslmode": env("DB_SSL")
+        # },
     }
 }
 
