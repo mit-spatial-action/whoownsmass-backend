@@ -94,9 +94,14 @@ class Municipality(models.Model):
         null=False,
         srid=4326
         )
+
+    
+    def __str__(self):
+        return f"{self.muni}, {self.state}"
     
     class Meta:
         managed = True
+        verbose_name_plural = "municipalities"
         db_table = "muni"
 
 class ZipCode(models.Model):
